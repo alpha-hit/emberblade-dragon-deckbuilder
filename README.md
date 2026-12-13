@@ -8,7 +8,11 @@
 
 ## ▶️ Play it
 
-Open `index.html` in any browser. No build step, no dependencies, no network, no external assets — everything (art, sound, rules) is in three files.
+Open `index.html` in any browser. No build step, no dependencies, no network, no external assets — everything (art, sound, rules) is in three files. Or run the entrypoint, which assembles one self-contained playable file:
+
+```sh
+node main.ts            # writes out/index.html (or $MAKEFUN_OUTPUT_DIR/index.html)
+```
 
 - **Click a glowing card** to play it (keys `1`–`5` work too, `E` ends your turn).
 - The **red pill** above each enemy shows exactly what it will do next — Block it, weaken it, or kill it first. The banner at the top does the maths for you: *“Incoming 14 · Block 5 · you would lose 9 HP.”*
