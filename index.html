@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBERBLADE — Slay the Ashen Dragon | Roguelike Deckbuilder</title>
+<meta name="description" content="EMBERBLADE is a bright, fast roguelike deckbuilder: climb 12 floors, draft cards, collect relics, and slay the Ashen Dragon.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">⚔</span> EMBERBLADE</div>
+    <div class="stat" id="stat-hp" title="Health">❤ <b>80/80</b></div>
+    <div class="stat" id="stat-gold" title="Gold">🪙 <b>99</b></div>
+    <div class="stat" id="stat-floor" title="Floor">🏰 Floor <b>1/12</b></div>
+    <div class="stat" id="stat-deck" title="Cards in your deck">🂠 Deck <b>10</b></div>
+    <div class="stat" id="stat-seed" title="Run seed — same seed, same climb">🌱 <b>—</b></div>
+    <div id="relic-bar" title="Your relics"></div>
+    <button id="btn-sound" class="top-btn" title="Toggle sound">🔊</button>
+    <button id="btn-help" class="top-btn" title="How to play">?</button>
+    <button id="btn-new" class="top-btn wide" title="Start a new run">↻ New Run</button>
+  </header>
+
+  <main id="stage">
+    <!-- Combat is the first screen: no menu wall between the player and the game. -->
+    <section id="combat" aria-label="Combat">
+      <div id="incoming" class="hidden"></div>
+      <div id="arena">
+        <div id="hero-side">
+          <div id="hero-art" class="fighter-art"></div>
+          <div class="fighter-name">YOU · The Ember Knight</div>
+          <div class="hpbar big"><div id="hero-hp-fill"></div><span id="hero-hp-text"></span></div>
+          <div id="hero-status" class="status-row"></div>
+          <div id="kindle-wrap" title="Kindle: every card you play adds 1. At 6, your next attack deals double damage and Burns every enemy.">
+            <div id="kindle-label">🔥 KINDLE</div>
+            <div id="kindle-pips"></div>
+          </div>
+        </div>
+        <div id="vs">VS</div>
+        <div id="enemy-side"></div>
+      </div>
+      <div id="hint">👉 Click a glowing card to play it. Block the red intent, then strike. Keys 1–5 play cards, E ends your turn.</div>
+      <div id="hand-row">
+        <div id="pile-draw" class="pile" title="Draw pile">🂠<span>Draw</span><b id="draw-count">0</b></div>
+        <div id="energy-orb" title="Energy: refills every turn"><span id="energy-text">3/3</span><small>ENERGY</small></div>
+        <div id="hand"></div>
+        <div id="turn-col">
+          <button id="btn-end">END TURN ▶</button>
+          <div id="pile-discard" class="pile small" title="Discard pile">♻<span>Discard</span><b id="discard-count">0</b></div>
+        </div>
+      </div>
+      <div id="log" aria-live="polite"></div>
+    </section>
+
+    <section id="screen" class="hidden" aria-label="Choice screen"></section>
+  </main>
+  <footer>EMBERBLADE · an original roguelike deckbuilder · climb 12 floors · draft cards · collect relics · slay the Ashen Dragon 🐉</footer>
+</div>
+<div id="floaters"></div>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
